@@ -33,6 +33,54 @@ void preorder(struct node *root)
     preorder(root->right);
 }
 
+int countLeaf(struct node *root)
+{
+
+    if (root == NULL)
+        return 0;
+
+    if (root->left == NULL && root->right == NULL)
+        return 1;
+
+    return countLeaf(root->left) + countLeaf(root->right);
+}
+
+int countNonLeaf(struct node *root)
+{
+
+    if (root == NULL)
+        return 0;
+
+    if (root->left == NULL && root->right == NULL)
+        return 0;
+
+    return 1 + countNonLeaf(root->left) + countNonLeaf(root->right);
+}
+
+int height(struct node *root)
+{
+
+    if (root == NULL)
+        return -1;
+
+    int left = height(root->left);
+    int right = height(root->right);
+
+    if (left > right)
+        return left + 1;
+    else
+        return right + 1;
+}
+
+int count(struct node *root)
+{
+
+    if (root == NULL)
+        return 0;
+
+    return 1 + count(root->left) + count(root->right);
+}
+
 int main()
 {
 
