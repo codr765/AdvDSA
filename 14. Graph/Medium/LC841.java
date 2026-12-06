@@ -1,3 +1,5 @@
+import java.util.List;
+
 public class LC841 {
     public boolean canVisitAllRooms(List<List<Integer>> rooms) {
         int n = rooms.size();
