@@ -8,9 +8,9 @@ Goal: Cover all important graph patterns for coding interviews.
 Easy:
 1. LC 1971 - Find if Path Exists in Graph
 2. LC 1791 - Find Center of Star Graph
-3. LC 841 - Keys and Rooms
 
 Medium:
+3. LC 841 - Keys and Rooms
 4. LC 547 - Number of Provinces
 5. LC 200 - Number of Islands
 6. LC 695 - Max Area of Island
