@@ -12,12 +12,12 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Queue;
 
-class Node {
+class BNode {
     int data;
-    Node left;
-    Node right;
+    BNode left;
+    BNode right;
 
-    Node(int data) {
+    BNode(int data) {
         this.data = data;
         left = null;
         right = null;
@@ -25,11 +25,11 @@ class Node {
 }
 
 class Pair {
-    Node node;
+    BNode BNode;
     int hd;
 
-    Pair(Node node, int hd) {
-        this.node = node;
+    Pair(BNode BNode, int hd) {
+        this.BNode = BNode;
         this.hd = hd;
     }
 }
@@ -37,22 +37,22 @@ class Pair {
 public class BinTree {
     static int idx = -1;
 
-    static Node buildPreorder(int[] preOrder) {
+    static BNode buildPreorder(int[] preOrder) {
         idx++;
 
         if (preOrder[idx] == -1) {
             return null;
         }
 
-        Node node = new Node(preOrder[idx]);
+        BNode BNode = new BNode(preOrder[idx]);
 
-        node.left = buildPreorder(preOrder);
-        node.right = buildPreorder(preOrder);
+        BNode.left = buildPreorder(preOrder);
+        BNode.right = buildPreorder(preOrder);
 
-        return node;
+        return BNode;
     }
 
-    static void inOrderTraversal(Node root) {
+    static void inOrderTraversal(BNode root) {
         if (root == null) {
             return;
         }
@@ -64,7 +64,7 @@ public class BinTree {
         inOrderTraversal(root.right);
     }
 
-    static void preOrderTraversal(Node root) {
+    static void preOrderTraversal(BNode root) {
         if (root == null) {
             return;
         }
@@ -75,7 +75,7 @@ public class BinTree {
         preOrderTraversal(root.right);
     }
 
-    static void postOrderTraversal(Node root) {
+    static void postOrderTraversal(BNode root) {
         if (root == null) {
             return;
         }
@@ -86,12 +86,12 @@ public class BinTree {
         System.out.print(root.data + " ");
     }
 
-    static void levelOrderTraversal(Node root) {
+    static void levelOrderTraversal(BNode root) {
         if (root == null) {
             return;
         }
 
-        Queue<Node> q = new LinkedList<>();
+        Queue<BNode> q = new LinkedList<>();
         q.add(root);
 
         while (!q.isEmpty()) {
@@ -100,7 +100,7 @@ public class BinTree {
 
             for (int i = 0; i < size; i++) {
 
-                Node curr = q.remove();
+                BNode curr = q.remove();
 
                 System.out.print(curr.data + " ");
 
@@ -117,15 +117,15 @@ public class BinTree {
         }
     }
 
-    static int ctNodes(Node root) {
+    static int ctBNodes(BNode root) {
         if (root == null) {
             return 0;
         }
 
-        return ctNodes(root.left) + ctNodes(root.right) + 1;
+        return ctBNodes(root.left) + ctBNodes(root.right) + 1;
     }
 
-    static int height(Node root) {
+    static int height(BNode root) {
         if (root == null) {
             return 0;
         }
@@ -133,15 +133,15 @@ public class BinTree {
         return Math.max(height(root.left), height(root.right)) + 1;
     }
 
-    static int sumOfNodes(Node root) {
+    static int sumOfBNodes(BNode root) {
         if (root == null) {
             return 0;
         }
 
-        return sumOfNodes(root.left) + sumOfNodes(root.right) + root.data;
+        return sumOfBNodes(root.left) + sumOfBNodes(root.right) + root.data;
     }
 
-    static int countLeafNodes(Node root) {
+    static int countLeafBNodes(BNode root) {
         if (root == null) {
             return 0;
         }
@@ -150,13 +150,13 @@ public class BinTree {
             return 1;
         }
 
-        int left = countLeafNodes(root.left);
-        int right = countLeafNodes(root.right);
+        int left = countLeafBNodes(root.left);
+        int right = countLeafBNodes(root.right);
 
         return left + right;
     }
 
-    static int countNonLeafNodes(Node root) {
+    static int countNonLeafBNodes(BNode root) {
         if (root == null) {
             return 0;
         }
@@ -165,13 +165,13 @@ public class BinTree {
             return 0;
         }
 
-        int left = countNonLeafNodes(root.left);
-        int right = countNonLeafNodes(root.right);
+        int left = countNonLeafBNodes(root.left);
+        int right = countNonLeafBNodes(root.right);
 
         return 1 + left + right;
     }
 
-    static int diameterBrute(Node root) {
+    static int diameterBrute(BNode root) {
         if (root == null) {
             return 0;
         }
@@ -185,7 +185,7 @@ public class BinTree {
         return Math.max(leftHeight + rightHeight + 1, Math.max(leftDiameter, rightDiameter));
     }
 
-    static int diameterOptimized(Node root, int[] height) {
+    static int diameterOptimized(BNode root, int[] height) {
         if (root == null) {
             height[0] = 0;
             return 0;
@@ -204,7 +204,7 @@ public class BinTree {
         return Math.max(self, Math.max(leftDiameter, rightDiameter));
     }
 
-    static boolean isSameTree(Node p, Node q) {
+    static boolean isSameTree(BNode p, BNode q) {
         if (p == null && q == null) {
             return true;
         }
@@ -220,7 +220,7 @@ public class BinTree {
         return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
     }
 
-    static boolean isSubtree(Node root, Node subRoot) {
+    static boolean isSubtree(BNode root, BNode subRoot) {
 
         if (subRoot == null) {
             return true;
@@ -237,7 +237,7 @@ public class BinTree {
         return isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot);
     }
 
-    static void topView(Node root) {
+    static void topView(BNode root) {
         if (root == null) {
             return;
         }
@@ -253,22 +253,22 @@ public class BinTree {
         while (!q.isEmpty()) {
             Pair curr = q.remove();
 
-            Node node = curr.node;
+            BNode BNode = curr.BNode;
             int hd = curr.hd;
 
             if (!map.containsKey(hd)) {
-                map.put(hd, node.data);
+                map.put(hd, BNode.data);
             }
 
             min = Math.min(min, hd);
             max = Math.max(max, hd);
 
-            if (node.left != null) {
-                q.add(new Pair(node.left, hd - 1));
+            if (BNode.left != null) {
+                q.add(new Pair(BNode.left, hd - 1));
             }
 
-            if (node.right != null) {
-                q.add(new Pair(node.right, hd + 1));
+            if (BNode.right != null) {
+                q.add(new Pair(BNode.right, hd + 1));
             }
         }
 
@@ -277,7 +277,7 @@ public class BinTree {
         }
     }
 
-    static void kthLevel(Node root, int level, int k) {
+    static void kthLevel(BNode root, int level, int k) {
         if (root == null) {
             return;
         }
@@ -295,7 +295,7 @@ public class BinTree {
         int[] preOrder = { 1, 2, 3, -1, -1, 4, 5, -1, -1, -1, 6, 7, 9, -1, -1, 10, -1, -1, 8, 11, -1, -1, 12, 13, -1,
                 -1, -1 };
 
-        Node root = buildPreorder(preOrder);
+        BNode root = buildPreorder(preOrder);
 
         // inOrderTraversal(root);
         // System.out.println();
@@ -309,17 +309,17 @@ public class BinTree {
         // levelOrderTraversal(root);
         // System.out.println();
 
-        // System.out.println(ctNodes(root));
+        // System.out.println(ctBNodes(root));
         // System.out.println(height(root));
-        // System.out.println(sumOfNodes(root));
-        // System.out.println(countLeafNodes(root));
-        // System.out.println(countNonLeafNodes(root));
+        // System.out.println(sumOfBNodes(root));
+        // System.out.println(countLeafBNodes(root));
+        // System.out.println(countNonLeafBNodes(root));
         // System.out.println(diameterBrute(root));
         // System.out.println(diameterOptimized(root, new int[1]));
 
-        // Node subRoot = new Node(2);
-        // subRoot.left = new Node(3);
-        // subRoot.right = new Node(4);
+        // BNode subRoot = new BNode(2);
+        // subRoot.left = new BNode(3);
+        // subRoot.right = new BNode(4);
 
         // System.out.println(isSubtree(root, subRoot));
 

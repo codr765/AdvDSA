@@ -1,0 +1,9 @@
+What is File Handling in Java?
+Difference between FileReader and FileInputStream?
+Difference between FileWriter and BufferedWriter?
+What is the difference between append mode and overwrite mode?
+What is EOF? Why does read() return -1?
+What is try-with-resources?
+Difference between read() and readLine()?
+What is serialization and deserialization?
+What is the difference between java.io and java.nio?

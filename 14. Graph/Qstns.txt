@@ -1,0 +1,224 @@
+GRAPH DSA ROADMAP (JAVA + LEETCODE)
+Goal: Cover all important graph patterns for coding interviews.
+
+==================================================
+1. GRAPH BASICS - BFS AND DFS
+==================================================
+
+Easy:
+1. LC 1971 - Find if Path Exists in Graph
+2. LC 1791 - Find Center of Star Graph
+3. LC 841 - Keys and Rooms
+
+Medium:
+4. LC 547 - Number of Provinces
+5. LC 200 - Number of Islands
+6. LC 695 - Max Area of Island
+7. LC 133 - Clone Graph
+8. LC 994 - Rotting Oranges
+9. LC 130 - Surrounded Regions
+
+Patterns:
+- Adjacency List
+- Adjacency Matrix
+- BFS
+- DFS
+- Connected Components
+- Grid BFS/DFS
+- Multi-source BFS
+- Graph Cloning
+
+==================================================
+2. CYCLE DETECTION AND BIPARTITE GRAPH
+==================================================
+
+Medium:
+1. LC 684 - Redundant Connection
+2. LC 785 - Is Graph Bipartite?
+3. LC 886 - Possible Bipartition
+4. LC 802 - Find Eventual Safe States
+5. LC 207 - Course Schedule
+6. LC 261 - Graph Valid Tree (Premium)
+
+Patterns:
+- Cycle Detection in Undirected Graph
+- Cycle Detection in Directed Graph
+- DFS with Parent Tracking
+- BFS Cycle Detection
+- Bipartite Graph
+- Graph Coloring
+- Safe Nodes
+
+==================================================
+3. TOPOLOGICAL SORTING
+==================================================
+
+Medium:
+1. LC 207 - Course Schedule
+2. LC 210 - Course Schedule II
+3. LC 802 - Find Eventual Safe States
+4. LC 2115 - Find All Possible Recipes from Given Supplies
+
+Hard:
+5. LC 269 - Alien Dictionary (Premium)
+6. LC 1203 - Sort Items by Groups Respecting Dependencies
+
+Patterns:
+- Kahn's Algorithm (BFS)
+- DFS Topological Sort
+- Indegree
+- Dependency Resolution
+- Cycle Detection using Topological Sort
+
+==================================================
+4. SHORTEST PATH ALGORITHMS
+==================================================
+
+Medium:
+1. LC 743 - Network Delay Time
+2. LC 787 - Cheapest Flights Within K Stops
+3. LC 1091 - Shortest Path in Binary Matrix
+4. LC 1129 - Shortest Path with Alternating Colors
+5. LC 1514 - Path with Maximum Probability
+6. LC 1631 - Path With Minimum Effort
+7. LC 1976 - Number of Ways to Arrive at Destination
+
+Hard:
+8. LC 882 - Reachable Nodes In Subdivided Graph
+9. LC 847 - Shortest Path Visiting All Nodes
+
+Patterns:
+- BFS Shortest Path (Unweighted Graph)
+- Multi-source BFS
+- Dijkstra's Algorithm
+- Bellman-Ford Algorithm
+- Modified Dijkstra
+- State-based BFS
+- Shortest Path with Constraints
+
+==================================================
+5. DISJOINT SET UNION (DSU / UNION FIND)
+==================================================
+
+Medium:
+1. LC 547 - Number of Provinces
+2. LC 684 - Redundant Connection
+3. LC 721 - Accounts Merge
+4. LC 1319 - Number of Operations to Make Network Connected
+5. LC 947 - Most Stones Removed with Same Row or Column
+6. LC 990 - Satisfiability of Equality Equations
+
+Hard:
+7. LC 1579 - Remove Max Number of Edges to Keep Graph Fully Traversable
+8. LC 2421 - Number of Good Paths
+
+Patterns:
+- Union by Rank
+- Union by Size
+- Path Compression
+- Connected Components using DSU
+- DSU on Grids
+- DSU with Multiple Edge Types
+
+==================================================
+6. MINIMUM SPANNING TREE (MST)
+==================================================
+
+Medium:
+1. LC 1584 - Min Cost to Connect All Points
+2. LC 1135 - Connecting Cities With Minimum Cost (Premium)
+
+Hard:
+3. LC 1489 - Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree
+
+Patterns:
+- Kruskal's Algorithm
+- Prim's Algorithm
+- DSU with Weighted Edges
+- Minimum Cost Connectivity
+
+==================================================
+7. ADVANCED GRAPH PATTERNS
+==================================================
+
+Medium:
+1. LC 1192 - Critical Connections in a Network
+2. LC 332 - Reconstruct Itinerary
+3. LC 399 - Evaluate Division
+
+Hard:
+4. LC 2127 - Maximum Employees to Be Invited to a Meeting
+5. LC 1368 - Minimum Cost to Make at Least One Valid Path in a Grid
+6. LC 2097 - Valid Arrangement of Pairs
+7. LC 2242 - Maximum Score of a Node Sequence
+8. LC 765 - Couples Holding Hands
+
+Patterns:
+- Tarjan's Algorithm
+- Bridges and Articulation Points
+- Eulerian Path and Circuit
+- Hierholzer's Algorithm
+- Graph Representation using Equations
+- Functional Graphs
+- 0-1 BFS
+
+==================================================
+8. MUST-SOLVE QUESTIONS FOR PLACEMENTS
+==================================================
+
+1. LC 1971 - Find if Path Exists in Graph
+2. LC 547 - Number of Provinces
+3. LC 200 - Number of Islands
+4. LC 695 - Max Area of Island
+5. LC 994 - Rotting Oranges
+6. LC 133 - Clone Graph
+7. LC 785 - Is Graph Bipartite?
+8. LC 684 - Redundant Connection
+9. LC 207 - Course Schedule
+10. LC 210 - Course Schedule II
+11. LC 743 - Network Delay Time
+12. LC 787 - Cheapest Flights Within K Stops
+13. LC 1631 - Path With Minimum Effort
+14. LC 721 - Accounts Merge
+15. LC 1319 - Number of Operations to Make Network Connected
+16. LC 1584 - Min Cost to Connect All Points
+17. LC 1192 - Critical Connections in a Network
+18. LC 399 - Evaluate Division
+19. LC 332 - Reconstruct Itinerary
+20. LC 847 - Shortest Path Visiting All Nodes
+
+==================================================
+RECOMMENDED LEARNING ORDER
+==================================================
+
+1. Graph Representation
+2. BFS and DFS
+3. Grid BFS and DFS
+4. Multi-source BFS
+5. Cycle Detection (Undirected)
+6. Cycle Detection (Directed)
+7. Bipartite Graph
+8. Topological Sorting (Kahn's Algorithm)
+9. Topological Sorting (DFS)
+10. BFS Shortest Path
+11. Dijkstra's Algorithm
+12. Bellman-Ford Algorithm
+13. Modified Shortest Path Problems
+14. DSU (Union Find)
+15. Kruskal's Algorithm
+16. Prim's Algorithm
+17. Tarjan's Algorithm
+18. Bridges and Articulation Points
+19. Eulerian Path and Circuit
+20. 0-1 BFS
+21. Functional Graphs
+
+==================================================
+TARGET
+==================================================
+
+- Solve around 35-45 questions.
+- Implement every major algorithm yourself in Java.
+- Understand the pattern instead of memorizing code.
+- Try Easy -> Medium -> Hard.
+- Focus more on Medium questions for placements.
