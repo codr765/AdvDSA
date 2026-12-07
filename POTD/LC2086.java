@@ -19,13 +19,11 @@ public class LC2086 {
             if (i + 1 < n && arr[i + 1] == '.') {
                 arr[i + 1] = 'B';
                 count++;
-            }
-
-            else if (i > 0 && arr[i - 1] == '.') {
+            } else if (i > 0 && arr[i - 1] == '.') {
                 arr[i - 1] = 'B';
                 count++;
             }
-            
+
             else {
                 return -1;
             }
