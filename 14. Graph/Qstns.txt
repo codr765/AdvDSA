@@ -1,5 +1,5 @@
 GRAPH DSA ROADMAP (JAVA + LEETCODE)
-Goal: Cover all important graph patterns for coding interviews.
+Goal: Cover all important graph patterns for coding interviews
 
 ==================================================
 1. GRAPH BASICS - BFS AND DFS
