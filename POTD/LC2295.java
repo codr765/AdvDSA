@@ -1,3 +1,5 @@
+import java.util.HashMap;
+
 public class LC2295 {
     public int[] arrayChange(int[] nums, int[][] operations) {
         HashMap<Integer, Integer> map = new HashMap<>();
