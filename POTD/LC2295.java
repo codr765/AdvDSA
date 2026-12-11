@@ -9,11 +9,11 @@ public class LC2295 {
         }
 
         for (int[] i : operations) {
-            int idx = map.get(i[0]);
-            nums[idx] = i[1];
+            int idxx = map.get(i[0]);
+            nums[idxx] = i[1];
 
             map.remove(i[0]);
-            map.put(i[1], idx);
+            map.put(i[1], idxx);
         }
 
         return nums;
