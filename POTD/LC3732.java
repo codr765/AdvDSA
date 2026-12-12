@@ -3,7 +3,7 @@ public class LC3732 {
         long ans = 0;
 
         int l1 = 0;
-        int l2 = l1;
+        int l2 = 0;
 
         for (int i : nums) {
             if (Math.abs(i) > l1) {
