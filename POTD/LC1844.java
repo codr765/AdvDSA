@@ -1,5 +1,6 @@
 public class LC1844 {
     public String replaceDigits(String s) {
+
         StringBuilder sb = new StringBuilder();
         char prev = ' ';
 
