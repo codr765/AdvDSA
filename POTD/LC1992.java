@@ -4,34 +4,32 @@ import java.util.List;
 public class LC1992 {
 
     public int[][] findFarmland(int[][] land) {
-
-        List<int[]> ans = new ArrayList<>();
-
         int m = land.length;
         int n = land[0].length;
+        List<int[]> result = new ArrayList<>();
 
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
+                if (land[i][j] == 0)
+                    continue;
 
-                if (land[i][j] == 1) {
-
-                    int r = i;
-                    int c = j;
-
-                    while (r < m && land[r][j] == 1) {
-                        r++;
-                    }
-
-                    while (c < n && land[i][c] == 1) {
-                        c++;
-                    }
-
-                    ans.add(new int[] { i, j, r - 1, c - 1 });
+                if ((i > 0 && land[i - 1][j] == 1) || (j > 0 && land[i][j - 1] == 1)) {
+                    continue;
                 }
+
+                int r = i;
+                int c = j;
+                while (r + 1 < m && land[r + 1][j] == 1) {
+                    r++;
+                }
+                while (c + 1 < n && land[i][c + 1] == 1) {
+                    c++;
+                }
+
+                result.add(new int[] { i, j, r, c });
             }
         }
 
-        return ans.toArray(new int[ans.size()][]);
+        return result.toArray(new int[result.size()][]);
     }
-
 }
