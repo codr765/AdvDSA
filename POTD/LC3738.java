@@ -10,12 +10,12 @@ public class LC3738 {
         Arrays.fill(left, 1);
         Arrays.fill(right, 1);
 
-        int answr = 1;
+        int ans = 1;
 
         for (int i = 1; i < n; i++) {
             if (nums[i] >= nums[i - 1]) {
                 left[i] = left[i - 1] + 1;
-                answr = Math.max(answr, left[i]);
+                ans = Math.max(ans, left[i]);
             }
         }
 
@@ -32,13 +32,13 @@ public class LC3738 {
             if (i > 0 && i < n - 1 &&
                     nums[i - 1] > nums[i + 1]) {
 
-                answr = Math.max(answr, Math.max(a + 1, b + 1));
+                ans = Math.max(ans, Math.max(a + 1, b + 1));
 
             } else {
-                answr = Math.max(answr, a + b + 1);
+                ans = Math.max(ans, a + b + 1);
             }
         }
 
-        return answr;
+        return ans;
     }
 }
