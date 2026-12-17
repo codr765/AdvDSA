@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class LC3872 {
     public int longestArithmetic(int[] nums) {
         int n = nums.length;
