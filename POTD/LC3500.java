@@ -2,11 +2,11 @@ public class LC3500 {
     public long minimumCost(int[] nums, int[] cost, int k) {
         int n = nums.length;
 
-        long[] prefixNums = new long[n + 1];
+        long[] pNums = new long[n + 1];
         long[] prefixCost = new long[n + 1];
 
         for (int i = 0; i < n; i++) {
-            prefixNums[i + 1] = prefixNums[i] + nums[i];
+            pNums[i + 1] = pNums[i] + nums[i];
             prefixCost[i + 1] = prefixCost[i] + cost[i];
         }
 
@@ -20,7 +20,7 @@ public class LC3500 {
             for (int j = i; j < n; j++) {
                 long sumCost = prefixCost[j + 1] - prefixCost[i];
 
-                long curr = prefixNums[j + 1] * sumCost
+                long curr = pNums[j + 1] * sumCost
                         + (long) k * (prefixCost[n] - prefixCost[i])
                         + dp[j + 1];
 
