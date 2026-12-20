@@ -1,17 +1,17 @@
 import java.util.Stack;
 
 public class LC2104 {
-    static long subArraymxSum(int[] nums) {
+    static long subArrayMaxSum(int[] nums) {
         Stack<Integer> stk = new Stack<>();
-        int[] mxLeft = new int[nums.length];
-        int[] mxRight = new int[nums.length];
+        int[] maxLeft = new int[nums.length];
+        int[] maxRight = new int[nums.length];
 
         for (int i = 0; i < nums.length; i++) {
             while (!stk.isEmpty() && nums[stk.peek()] < nums[i]) {
                 stk.pop();
             }
 
-            mxLeft[i] = stk.isEmpty() ? i + 1 : i - stk.peek();
+            maxLeft[i] = stk.isEmpty() ? i + 1 : i - stk.peek();
 
             stk.push(i);
         }
@@ -23,7 +23,7 @@ public class LC2104 {
                 stk.pop();
             }
 
-            mxRight[i] = stk.isEmpty() ? nums.length - i : stk.peek() - i;
+            maxRight[i] = stk.isEmpty() ? nums.length - i : stk.peek() - i;
 
             stk.push(i);
         }
@@ -31,7 +31,7 @@ public class LC2104 {
         long sum = 0;
 
         for (int i = 0; i < nums.length; i++) {
-            sum += (long) nums[i] * mxLeft[i] * mxRight[i];
+            sum += (long) nums[i] * maxLeft[i] * maxRight[i];
         }
 
         return sum;
@@ -76,6 +76,6 @@ public class LC2104 {
     }
 
     public long subArrayRanges(int[] nums) {
-        return subArraymxSum(nums) - subArrayMinSum(nums);
+        return subArrayMaxSum(nums) - subArrayMinSum(nums);
     }
 }
