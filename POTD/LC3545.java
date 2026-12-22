@@ -2,33 +2,33 @@ import java.util.Arrays;
 
 public class LC3545 {
     public int minDeletion(String s, int k) {
-        int[] frq = new int[26];
+        int[] freq = new int[26];
         int ct = 0;
 
         for (char ch : s.toCharArray()) {
-            if (frq[ch - 'a'] == 0) {
+            if (freq[ch - 'a'] == 0) {
                 ct++;
             }
 
-            frq[ch - 'a']++;
+            freq[ch - 'a']++;
         }
 
         if (ct <= k) {
             return 0;
         }
 
-        Arrays.sort(frq);
+        Arrays.sort(freq);
 
         int n = 0;
         int idx = 0;
 
         while (ct > k) {
-            if (frq[idx] == 0) {
+            if (freq[idx] == 0) {
                 idx++;
                 continue;
             }
 
-            n += frq[idx];
+            n += freq[idx];
             idx++;
             ct--;
         }
