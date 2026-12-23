@@ -1,4 +1,4 @@
-inport java.util.Arrays;
+import java.util.Arrays;
 
 public class LC2262 {
     public long appealSum(String s) {
