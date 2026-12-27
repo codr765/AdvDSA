@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class LC3842 {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
         boolean[] on = new boolean[101];
