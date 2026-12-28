@@ -1,7 +1,7 @@
 public class LC3964 {
     public int minLights(int[] lights) {
         int n = lights.length;
-        int[] diff = new int[n];
+        int[] dif = new int[n];
 
         for (int i = 0; i < n; i++) {
             int v = lights[i];
@@ -10,10 +10,10 @@ public class LC3964 {
                 int l = Math.max(0, i - v);
                 int r = Math.min(n - 1, i + v);
 
-                diff[l]++;
+                dif[l]++;
 
                 if (r + 1 < n) {
-                    diff[r + 1]--;
+                    dif[r + 1]--;
                 }
             }
         }
@@ -23,7 +23,7 @@ public class LC3964 {
         int ans = 0;
 
         for (int i = 0; i < n; i++) {
-            sum += diff[i];
+            sum += dif[i];
 
             if (sum == 0) {
                 count++;
