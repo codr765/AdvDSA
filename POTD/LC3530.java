@@ -1,7 +1,7 @@
 import java.util.Arrays;
 
 public class LC3530 {
-    public long maxProfit(int n, int[][] edges, int[] score) {
+    public int maxProfit(int n, int[][] edges, int[] score) {
 
         int total = 1 << n;
 
@@ -11,15 +11,15 @@ public class LC3530 {
             indegree[edge[1]] |= (1 << edge[0]);
         }
 
-        long[] dp = new long[total];
+        int[] dp = new int[total];
 
-        Arrays.fill(dp, Long.MIN_VALUE);
+        Arrays.fill(dp, Integer.MIN_VALUE);
 
         dp[0] = 0;
 
         for (int mask = 0; mask < total; mask++) {
 
-            if (dp[mask] == Long.MIN_VALUE) {
+            if (dp[mask] == Integer.MIN_VALUE) {
                 continue;
             }
 
@@ -35,7 +35,7 @@ public class LC3530 {
 
                     int newMask = mask | (1 << i);
 
-                    long profit = dp[mask] + (long) score[i] * position;
+                    int profit = dp[mask] + (int) score[i] * position;
 
                     dp[newMask] = Math.max(dp[newMask], profit);
                 }
