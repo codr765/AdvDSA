@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class LC3530 {
     public long maxProfit(int n, int[][] edges, int[] score) {
 
