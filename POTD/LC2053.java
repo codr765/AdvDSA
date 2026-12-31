@@ -1,13 +1,13 @@
 public class LC2053 {
     public String kthDistinct(String[] arr, int k) {
-        HashMap<String, Integer> map = new HashMap<>();
+        HashMap<String, Integer> mp = new HashMap<>();
 
         for (String s : arr) {
-            map.put(s, map.getOrDefault(s, 0) + 1);
+            mp.put(s, mp.getOrDefault(s, 0) + 1);
         }
 
         for (String s : arr) {
-            if (map.get(s) == 1) {
+            if (mp.get(s) == 1) {
                 k--;
             }
 
