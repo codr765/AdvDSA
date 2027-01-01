@@ -7,7 +7,7 @@ class LongestPal {
             right++;
         }
 
-        return right - left - 1;
+        return right - left - 3;
     }
 
     static String longestPalindrome(String s) {
